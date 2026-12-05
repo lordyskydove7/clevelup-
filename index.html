@@ -142,7 +142,7 @@ async function initFCM(){
   if(fcmInitialized) return; fcmInitialized=true; if(!messaging) return;
   try{
     const perm=await Notification.requestPermission(); if(perm!=='granted') return;
-    const vapidKey="YOUR_VAPID_KEY_HERE"; // <-- PUT YOUR VAPID KEY
+    const vapidKey="BlNjXN2-U8ULXyq67Thnq0hXhG_3adLo-1P-zzsIMW800IIUhpT8hhBLCiSyiYNTG6pHhKbpsX6Iw-H9Yxmjb8B8"; // <-- PUT YOUR VAPID KEY
     fcmToken=await messaging.getToken({vapidKey});
     if(myUid&&fcmToken){ await db.ref(`clevelup/fcmTokens/${myUid}`).set({token:fcmToken,platform:"web",updatedAt:Date.now()}); await db.ref(`clevelup/users/${myUid}/fcmToken`).set(fcmToken); }
     messaging.onMessage((payload)=>{ const t=payload.notification?.title||payload.data?.title||"ClevelUp"; const b=payload.notification?.body||payload.data?.body||"New notification"; showPushToast(t,b); });
