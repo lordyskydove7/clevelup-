@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClevelUp</title>
 <link rel="manifest" href="/manifest.json">
+<link rel="icon" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
 <!-- PART 1 - FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -30,7 +32,9 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 
 <!-- AUTH -->
 <div id="authSec" class="section active" style="text-align:center;padding-top:60px">
-<h1>ClevelUp 🚀</h1><p>Chat • Post • Shop • Connect</p>
+<!-- Change to: -->
+<img src="./logo.png" style="width:100px;height:100px;border-radius:22px;margin:0 auto;display:block">
+<h1 style="margin:8px 0">ClevelUp</h1>
 <input id="authName" placeholder="Your Name">
 <input id="authEmail" placeholder="Email">
 <input id="authPass" type="password" placeholder="Password">
