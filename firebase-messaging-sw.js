@@ -13,7 +13,11 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || "ClevelUp";
   const body = payload.notification?.body || "You have a new notification";
-  self.registration.showNotification(title, { body, icon: '/logo.png', badge: '/logo.png', data: payload.data || {} });
+  self.registration.showNotification(title, {
+  body,
+  icon: './logo.png',
+  badge: './logo.png',
+  data: payload.data || {}
 });
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
